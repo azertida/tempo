@@ -62,6 +62,15 @@
   .btn.danger { color: var(--rouge); border-color: var(--bord-fort); }
   .btn:disabled { opacity: 0.5; }
   .btn.circ-btn { background: var(--sable); border-color: var(--sable); color: var(--encre); font-weight: 600; }
+  .ajouts { display: flex; flex-direction: column; gap: 8px; }
+  .suite { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: none; border: none;
+           border-top: 1px solid var(--bord); min-height: 48px; padding: 0 4px;
+           font-size: 16px; color: var(--doux); text-align: left; }
+  .suite b { color: var(--encre); }
+  .suite > span:last-child { font-size: 22px; color: var(--ocre); }
+  .reglages { display: flex; gap: 8px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--bord); }
+  .reglages .btn { flex: 1 1 0; min-width: 0; min-height: 40px; padding: 0 6px; font-size: 15px; font-weight: 600;
+                   background: transparent; border-color: var(--bord); color: var(--doux); }
   .btn.circ-btn span { color: var(--doux); font-weight: 400; margin-left: 4px; }
   .rangee { display: flex; gap: 10px; flex-wrap: wrap; }
   .rangee .btn { flex: 1 1 140px; }
@@ -486,8 +495,8 @@
       </div>`;
 
     const e = edition?.type === 'rdv' ? edition : null;
-    const formRdv = ec ? formCirc : et ? formTache : !e ? `<div class="rangee"><button class="btn clair" id="nouveauRdv">+ Rendez-vous</button><button class="btn discret" id="nouvelleTache">+ À faire</button></div>
-        <button class="btn petit circ-btn" id="nouvelleCirc">+ Circonstance <span>grève, météo…</span></button>` : `<div class="formulaire" id="formRdv">
+    const formRdv = ec ? formCirc : et ? formTache : !e ? `<div class="ajouts"><div class="rangee"><button class="btn clair" id="nouveauRdv">+ Rendez-vous</button><button class="btn discret" id="nouvelleTache">+ À faire</button></div>
+        <button class="btn petit circ-btn" id="nouvelleCirc">+ Circonstance <span>grève, météo…</span></button></div>` : `<div class="formulaire" id="formRdv">
         <strong>${e.id ? 'Modifier le rendez-vous' : 'Nouveau rendez-vous'}</strong>
         <label class="champ">Quoi <input type="text" id="titreRdv" maxlength="60" value="${esc(e.titre || '')}" placeholder="Dentiste, café avec Marie…"></label>
         <label class="champ">Date ${boite('dateRdv', 'date', e.date)}</label>
@@ -506,7 +515,7 @@
     const nR = lointains.filter((x) => !x.tache && !x.circ).length, nT = lointains.filter((x) => x.tache).length, nC = lointains.filter((x) => x.circ).length;
     const resume = [nR ? `${nR} rendez-vous` : '', nT ? `${nT} à faire` : '', nC ? `${nC} circonstance${nC > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ');
     const plusTard = !lointains.length ? '' : !plusTardOuvert
-      ? `<button class="btn secondaire" id="ouvrirPlusTard" aria-expanded="false">Plus tard · ${resume}</button>`
+      ? `<button class="suite" id="ouvrirPlusTard" aria-expanded="false"><span><b>Plus tard</b> · ${resume}</span><span aria-hidden="true">›</span></button>`
       : `<div class="carte"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Plus tard</h3>
           <button class="lien" id="ouvrirPlusTard" aria-expanded="true">Replier</button></div>
         ${lointains.map((x) => x.circ ? `<div class="ligne"><span class="pastille" style="background:var(--sable);border:2px solid var(--doux);border-radius:4px"></span>
@@ -525,11 +534,11 @@
         ${corps}
         ${formRdv}
         ${plusTard}
-        <div class="menu">
-          <button class="btn discret" id="allerTrames">Mes trames</button>
-          <button class="btn discret" id="allerPeriodes">Mon calendrier</button>
+        <div class="reglages">
+          <button class="btn" id="allerTrames">Mes trames</button>
+          <button class="btn" id="allerPeriodes">Calendrier</button>
+          <button class="btn" id="allerDonnees">Sauvegarde</button>
         </div>
-        <button class="btn secondaire" id="allerDonnees">Ce que Tempo garde · sauvegarde</button>
         <p class="pied">Tempo · version ${VERSION}</p>
       </div>`;
     const b = $app.querySelector('.jours');
