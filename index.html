@@ -126,7 +126,9 @@
   .maintenant span:first-child { text-align: right; }
   .maintenant span:last-child { height: 2px; background: var(--violet); border-radius: 1px; }
   /* Circonstances : un bandeau sobre en tête de journée, un trait en haut de la carte du jour */
-  .circ { background: var(--sable); border-radius: 12px; padding: 4px 14px; display: flex; flex-direction: column; }
+  .circ { position: relative; background: var(--sable); border-radius: 12px; padding: 10px 14px 4px; display: flex; flex-direction: column; }
+  .circ::before { content: ''; position: absolute; top: 0; left: 14px; right: 14px; height: 4px; border-radius: 0 0 3px 3px; background: var(--doux); opacity: .7; }
+  .circ .etiq { display: block; font-size: 12px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--doux); margin-bottom: 2px; }
   .circ .txt { background: none; border: none; text-align: left; font: inherit; color: inherit; padding: 6px 0; cursor: pointer; }
   .circ .txt small { display: block; font-size: 14px; color: var(--doux); }
   .circ .actions { margin: 0 0 8px; }
@@ -474,7 +476,7 @@
     const periodeTxt = (c) => c.du === c.au ? '' : `du ${dateBreve(c.du)} au ${dateBreve(c.au)}`;
     const lesCirc = circonstances.filter((c) => c.du <= jourVu && jourVu <= c.au);
     const blocCirc = lesCirc.map((c) => { const ouvert = ouvertId === 'c:' + c.id;
-      return `<div class="circ"><button class="txt" data-ouvrir="c:${c.id}" aria-expanded="${ouvert}"><b>${esc(c.titre)}</b>${periodeTxt(c) ? `<small>${periodeTxt(c)}</small>` : ''}</button>
+      return `<div class="circ"><button class="txt" data-ouvrir="c:${c.id}" aria-expanded="${ouvert}"><span class="etiq">Circonstance</span><b>${esc(c.titre)}</b>${periodeTxt(c) ? `<small>${periodeTxt(c)}</small>` : ''}</button>
         ${ouvert ? `<div class="actions"><button class="btn petit" data-modcirc="${c.id}">Modifier</button><button class="btn petit danger" data-supprcirc="${c.id}">Supprimer</button></div>` : ''}</div>`; }).join('');
     const ec = edition?.type === 'circ' ? edition : null;
     const formCirc = !ec ? '' : `<div class="formulaire" id="formCirc">
