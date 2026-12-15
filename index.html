@@ -23,6 +23,11 @@
     --encre: #2B2118; --doux: #5E5040; --ocre: #8F5A1B; --bleu: #1F4E6B; --bleu-clair: #7AAAC9; --bleu-pale: #E3EEF4; --violet: #6B3FA0;
     --sable: #F1E6D3; --rouge: #9B2C1F;
   }
+  /* Saisons météo : le fond se teinte à peine (1er déc., 1er mars, 1er juin, 1er sept.) */
+  :root[data-saison="automne"] { --creme: #FAF0DC; }
+  :root[data-saison="hiver"] { --creme: #ECEEF0; --carte: #FCFCFB; --bord: #DCDFE2; --bord-fort: #CBCFD3; }
+  :root[data-saison="printemps"] { --creme: #E6F2E9; }
+  :root[data-saison="ete"] { --creme: #EFE8F4; }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--creme); color: var(--encre); }
   body {
@@ -194,7 +199,7 @@
 <script>
 (() => {
   'use strict';
-  const VERSION = '1.34';
+  const VERSION = '1.35';
   const P = 'tempo.';
   const NB = ' ';
   const FENETRE = 14;              // jours affichés dans la rangée
@@ -306,7 +311,18 @@
   let ouvertId = null;     // élément de la journée dont on montre les actions
   let plusTardOuvert = false;  // « Plus tard » replié à chaque ouverture de Tempo
 
+  const SAISONS = { automne: '#FAF0DC', hiver: '#ECEEF0', printemps: '#E6F2E9', ete: '#EFE8F4' };
+  function saison() {
+    const m = new Date().getMonth(); // 0 = janvier
+    const n = m === 11 || m < 2 ? 'hiver' : m < 5 ? 'printemps' : m < 8 ? 'ete' : 'automne';
+    if (document.documentElement.dataset.saison !== n) {
+      document.documentElement.dataset.saison = n;
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', SAISONS[n]);
+    }
+  }
+  saison();
   function afficher() {
+    saison();
     document.body.classList.toggle('avec-rangee', ecran === 'jour');
     ({ jour: ecranJour, trames: ecranTrames, trame: ecranTrame, periodes: ecranPeriodes, donnees: ecranDonnees })[ecran]();
     majBoites();
